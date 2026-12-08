@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 680" fill="none">
+  <defs>
+    <radialGradient id="skyGlow" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#1e40af" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#0f172a" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#060913" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="beamLeft" x1="15%" y1="18%" x2="55%" y2="82%">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamRight" x1="85%" y1="18%" x2="45%" y2="82%">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="podiumBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f111a"/>
+      <stop offset="28%" stop-color="#2c243b"/>
+      <stop offset="52%" stop-color="#453658"/>
+      <stop offset="78%" stop-color="#241c30"/>
+      <stop offset="100%" stop-color="#0b0d14"/>
+    </linearGradient>
+    <linearGradient id="podiumTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b3054"/>
+      <stop offset="50%" stop-color="#1e1b2e"/>
+      <stop offset="100%" stop-color="#10121c"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309" stop-opacity="0.3"/>
+      <stop offset="25%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#fef08a"/>
+      <stop offset="75%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="45%" stop-color="#451a03"/>
+      <stop offset="100%" stop-color="#1c0a00"/>
+    </linearGradient>
+    <linearGradient id="brassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="680" fill="url(#skyGlow)"/>
+
+  <!-- Stadium Crowd Tier Arcs -->
+  <path d="M-20 420 Q360 330 740 420 L740 520 L-20 520 Z" fill="#090f1f" opacity="0.9"/>
+  <path d="M-20 390 Q360 300 740 390" stroke="#3b82f6" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+  <path d="M-20 415 Q360 328 740 415" stroke="#60a5fa" stroke-opacity="0.18" stroke-width="1.5" fill="none"/>
+  <path d="M-20 442 Q360 356 740 442" stroke="#f59e0b" stroke-opacity="0.18" stroke-width="1.5" fill="none"/>
+
+  <!-- Floodlight Beams -->
+  <polygon points="82,145 148,132 520,560 120,560" fill="url(#beamLeft)"/>
+  <polygon points="638,145 572,132 200,560 600,560" fill="url(#beamRight)"/>
+
+  <!-- Left Floodlight Tower -->
+  <g transform="translate(65,112) rotate(-14)">
+    <rect x="0" y="0" width="76" height="44" rx="4" fill="#1e293b" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <g fill="#e0f2fe" filter="url(#glow)">
+      <circle cx="14" cy="12" r="4"/><circle cx="30" cy="12" r="4"/><circle cx="46" cy="12" r="4"/><circle cx="62" cy="12" r="4"/>
+      <circle cx="14" cy="24" r="4"/><circle cx="30" cy="24" r="4"/><circle cx="46" cy="24" r="4"/><circle cx="62" cy="24" r="4"/>
+      <circle cx="14" cy="36" r="3.5"/><circle cx="30" cy="36" r="3.5"/><circle cx="46" cy="36" r="3.5"/><circle cx="62" cy="36" r="3.5"/>
+    </g>
+  </g>
+
+  <!-- Right Floodlight Tower -->
+  <g transform="translate(578,94) rotate(14)">
+    <rect x="0" y="0" width="76" height="44" rx="4" fill="#1e293b" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <g fill="#e0f2fe" filter="url(#glow)">
+      <circle cx="14" cy="12" r="4"/><circle cx="30" cy="12" r="4"/><circle cx="46" cy="12" r="4"/><circle cx="62" cy="12" r="4"/>
+      <circle cx="14" cy="24" r="4"/><circle cx="30" cy="24" r="4"/><circle cx="46" cy="24" r="4"/><circle cx="62" cy="24" r="4"/>
+      <circle cx="14" cy="36" r="3.5"/><circle cx="30" cy="36" r="3.5"/><circle cx="46" cy="36" r="3.5"/><circle cx="62" cy="36" r="3.5"/>
+    </g>
+  </g>
+
+  <!-- Cricket Player Silhouettes -->
+  <g fill="#080d1a" opacity="0.72">
+    <!-- Left Bowler/Batsman -->
+    <path d="M128 430 L138 355 L125 322 L138 292 C140 282 152 280 156 290 L164 316 L186 300 L192 310 L168 336 L166 378 L180 430 Z"/>
+    <circle cx="146" cy="276" r="13"/>
+    <!-- Center-Left Hero Batter -->
+    <path d="M230 430 L244 330 L224 275 L252 246 L276 254 L292 292 L318 270 L325 282 L292 318 L286 365 L302 430 Z"/>
+    <circle cx="262" cy="230" r="16"/>
+    <!-- Center-Right All-Rounder -->
+    <path d="M352 430 L364 340 L345 292 L372 260 L398 268 L412 312 L430 288 L438 298 L410 338 L404 375 L418 430 Z"/>
+    <circle cx="384" cy="242" r="15"/>
+    <!-- Right Keeper/Fielder -->
+    <path d="M475 430 L488 355 L474 315 L498 286 L520 295 L534 338 L526 378 L538 430 Z"/>
+    <circle cx="508" cy="272" r="13"/>
+  </g>
+
+  <!-- Stage Floor Reflection -->
+  <ellipse cx="360" cy="595" rx="310" ry="56" fill="url(#floorGlow)"/>
+
+  <!-- 3D Auction Podium -->
+  <!-- Base Rim -->
+  <ellipse cx="360" cy="575" rx="228" ry="38" fill="#090b12" stroke="url(#goldRim)" stroke-width="3"/>
+  <!-- Podium Cylinder Body -->
+  <path d="M148 475 L148 568 A212 34 0 0 0 572 568 L572 475 Z" fill="url(#podiumBody)"/>
+  <!-- Podium Bottom Gold Accent -->
+  <path d="M148 566 A212 34 0 0 0 572 566" stroke="url(#goldRim)" stroke-width="3.5" fill="none" filter="url(#glow)"/>
+  <!-- Podium Top Surface -->
+  <ellipse cx="360" cy="475" rx="212" ry="34" fill="url(#podiumTop)" stroke="url(#goldRim)" stroke-width="3.5"/>
+  <ellipse cx="360" cy="475" rx="188" ry="26" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+
+  <!-- Sound Block (Gavel Base) -->
+  <ellipse cx="352" cy="466" rx="84" ry="15" fill="#1a0c04" stroke="#d97706" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M276 452 L276 465 A76 13 0 0 0 428 465 L428 452 Z" fill="url(#woodGrad)"/>
+  <ellipse cx="352" cy="452" rx="76" ry="13" fill="#5c240a" stroke="#fbbf24" stroke-opacity="0.4" stroke-width="1.5"/>
+
+  <!-- 3D Auction Gavel -->
+  <g transform="translate(342,395) rotate(-18)">
+    <!-- Handle -->
+    <rect x="18" y="4" width="142" height="14" rx="7" fill="url(#woodGrad)" stroke="#9a3412" stroke-width="1"/>
+    <rect x="142" y="2" width="22" height="18" rx="6" fill="url(#brassGrad)"/>
+    <!-- Gavel Head -->
+    <rect x="-26" y="-22" width="58" height="66" rx="12" fill="url(#woodGrad)" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- Brass Bands on Head -->
+    <rect x="-28" y="-12" width="62" height="10" rx="3" fill="url(#brassGrad)"/>
+    <rect x="-28" y="22" width="62" height="10" rx="3" fill="url(#brassGrad)"/>
+    <!-- Specular Highlight -->
+    <rect x="-14" y="-18" width="10" height="58" rx="4" fill="#ffffff" opacity="0.14"/>
+  </g>
+</svg>

@@ -16,28 +16,58 @@
 
     <!-- ================= HOME VIEW ================= -->
     <section id="view-home" class="view active">
-      <div class="home-shell">
-        <header class="home-header">
-          <div class="brand-kicker">Live Multiplayer Auction</div>
-          <h1 class="home-title">IPL Auction Arena</h1>
-          <p class="home-subtitle">
-            Build your squad, manage your ₹120 Cr purse, and outbid rival franchises in real time.
-          </p>
-          <div class="home-metrics-strip">
-            <div class="home-metric"><strong>₹120 Cr</strong><span>Starting Purse</span></div>
-            <div class="home-metric"><strong>10 Teams</strong><span>Human &amp; AI Rivals</span></div>
-            <div class="home-metric"><strong>80 Players</strong><span>7 Auction Categories</span></div>
-            <div class="home-metric"><strong>Server Sync</strong><span>Shared Live Clock</span></div>
-          </div>
-        </header>
-
-        <div class="home-actions">
-          <button id="btn-open-create" class="btn btn-action">Create Room</button>
-          <button id="btn-open-join" class="btn btn-secondary">Join Room</button>
-          <button id="btn-open-howto" class="btn btn-ghost">How to Play</button>
+      <div class="home-split">
+        <!-- Left: 3D Stadium & Auction Gavel Stage -->
+        <div class="home-visual-pane">
+          <img src="assets/hero-podium.svg" alt="IPL Auction Podium & Gavel" class="home-hero-art" />
+          <div class="home-diagonal-slash"></div>
         </div>
 
-        <div id="home-form-card" class="panel home-form-card hidden">
+        <!-- Right: Broadcast Content & Actions -->
+        <div class="home-content-pane">
+          <div class="home-top-badge">
+            <span class="trophy-pill">🏆 Auction Arena</span>
+          </div>
+
+          <div class="home-shell">
+            <header class="home-header">
+              <div class="live-pill">
+                <span class="live-dot"></span>
+                LIVE MULTIPLAYER AUCTION
+              </div>
+              <h1 class="home-title">
+                <span class="title-gold">Auction</span> <span class="title-white">Arena</span>
+              </h1>
+              <div class="title-arc"></div>
+              <p class="home-subtitle">
+                Build your squad, manage your ₹120 Cr purse, and outbid rival franchises in real time.
+              </p>
+
+              <div class="home-metrics-cards">
+                <div class="home-stat-card">
+                  <span class="stat-icon">🪙</span>
+                  <div>
+                    <strong>₹120 Cr</strong>
+                    <span>Starting Purse</span>
+                  </div>
+                </div>
+                <div class="home-stat-card">
+                  <span class="stat-icon">👥</span>
+                  <div>
+                    <strong>10 Teams</strong>
+                    <span>Human &amp; AI Rivals</span>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <div class="home-actions">
+              <button id="btn-open-create" class="btn btn-hero-primary">▶ Create Room</button>
+              <button id="btn-open-join" class="btn btn-hero-glass">👥 Join Room</button>
+              <button id="btn-open-howto" class="btn btn-hero-glass">📖 How to Play</button>
+            </div>
+
+            <div id="home-form-card" class="panel home-form-card hidden">
           <div class="panel-header-row">
             <h2 id="form-card-title">Create Auction Room</h2>
             <button id="btn-close-form" class="btn-icon" aria-label="Close">&times;</button>
@@ -80,17 +110,19 @@
           </form>
         </div>
 
-        <div id="howto-card" class="panel howto-card hidden">
-          <div class="panel-header-row">
-            <h2>How to Play</h2>
-            <button id="btn-close-howto" class="btn-icon" aria-label="Close">&times;</button>
+            <div id="howto-card" class="panel howto-card hidden">
+              <div class="panel-header-row">
+                <h2>How to Play</h2>
+                <button id="btn-close-howto" class="btn-icon" aria-label="Close">&times;</button>
+              </div>
+              <ol class="howto-list">
+                <li><strong>Create or Join:</strong> Start a room to get a 6-character code and share it with friends on any browser or device.</li>
+                <li><strong>Pick a Franchise:</strong> Each human manager selects a unique IPL team. Unclaimed teams are managed by strategic AI personalities.</li>
+                <li><strong>Manage ₹120 Cr Purse:</strong> Each player opens with a 9-second first-bid window. Once a bid lands, bidding stays live until bids stop—triggering a 10-second Final Call countdown that resets on any new bid.</li>
+                <li><strong>Build a Balanced Squad:</strong> Cover batters, wicketkeepers, all-rounders, pacers, and spinners. Final rankings score squad quality and balance.</li>
+              </ol>
+            </div>
           </div>
-          <ol class="howto-list">
-            <li><strong>Create or Join:</strong> Start a room to get a 6-character code and share it with friends on any browser or device.</li>
-            <li><strong>Pick a Franchise:</strong> Each human manager selects a unique IPL team. Unclaimed teams are managed by strategic AI personalities.</li>
-            <li><strong>Manage ₹120 Cr Purse:</strong> Each player opens with a 9-second first-bid window. Once a bid lands, bidding stays live until bids stop—triggering a 10-second Final Call countdown that resets on any new bid.</li>
-            <li><strong>Build a Balanced Squad:</strong> Cover batters, wicketkeepers, all-rounders, pacers, and spinners. Final rankings score squad quality and balance.</li>
-          </ol>
         </div>
       </div>
     </section>
