@@ -2,12 +2,40 @@
   'use strict';
 
   const IPL_TEAMS = window.IPL_TEAMS || [];
-  const socket = io({
-    reconnection: true,
-    reconnectionAttempts: Infinity,
-    reconnectionDelay: 1000,
-    reconnectionDelayMax: 4000
-  });
+
+  function resolveServerUrl() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const paramUrl = params.get('server');
+      if (paramUrl) {
+        const clean = paramUrl.trim().replace(/\/+$/, '');
+        localStorage.setItem('ipl_auction_server_url', clean);
+        return clean;
+      }
+      if (window.AUCTION_SERVER_URL) return window.AUCTION_SERVER_URL;
+      const saved = localStorage.getItem('ipl_auction_server_url');
+      if (saved) return saved;
+    } catch (_e) {}
+    return undefined;
+  }
+
+  const serverUrl = resolveServerUrl();
+  const socket = typeof window.io === 'function'
+    ? window.io(serverUrl, {
+        reconnection: true,
+        reconnectionAttempts: Infinity,
+        reconnectionDelay: 1000,
+        reconnectionDelayMax: 4000
+      })
+    : {
+        connected: false,
+        on: () => {},
+        emit: (_ev, _pl, cb) => {
+          if (typeof cb === 'function') {
+            cb({ ok: false, error: 'Live Socket.IO server not available on this host. Deploy on Render/Railway or set ?server=URL.' });
+          }
+        }
+      };
 
   // Per-tab session ID so refreshing reconnects the same player,
   // while opening another tab acts as a separate player.
@@ -1005,4 +1033,7 @@
 
   // Init
   renderHomeTeamPicker();
+  if (typeof window.io !== 'function') {
+    setConnectionBanner(true, 'Live Socket.IO server required — deploy on Render/Railway or pass ?server=URL.');
+  }
 })();
