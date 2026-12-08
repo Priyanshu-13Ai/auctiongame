@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="skyGlow" cx="50%" cy="22%" r="70%">
+      <stop offset="0%" stop-color="#172c54"/>
+      <stop offset="48%" stop-color="#0b1528"/>
+      <stop offset="100%" stop-color="#050912"/>
+    </radialGradient>
+    <radialGradient id="beamLeft" cx="18%" cy="14%" r="48%">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="beamRight" cx="82%" cy="14%" r="48%">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pitchSpot" cx="50%" cy="85%" r="55%">
+      <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#0f203b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050912" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldArc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Night Stadium Sky -->
+  <rect width="1920" height="1080" fill="url(#skyGlow)"/>
+
+  <!-- Atmospheric Floodlight Beams -->
+  <rect width="1920" height="1080" fill="url(#beamLeft)"/>
+  <rect width="1920" height="1080" fill="url(#beamRight)"/>
+  <rect width="1920" height="1080" fill="url(#pitchSpot)"/>
+
+  <!-- Distant Stadium Bowl Silhouette & Tiers -->
+  <path d="M0 700 Q960 540 1920 700 L1920 1080 L0 1080 Z" fill="#081020" fill-opacity="0.88"/>
+  <path d="M0 740 Q960 585 1920 740" fill="none" stroke="#1e3256" stroke-width="2" stroke-opacity="0.5"/>
+  <path d="M0 795 Q960 650 1920 795" fill="none" stroke="#1e3256" stroke-width="1.5" stroke-opacity="0.4"/>
+  <path d="M0 855 Q960 720 1920 855" fill="none" stroke="url(#goldArc)" stroke-width="2"/>
+
+  <!-- Subtle Cricket Ground Oval & 30-Yard Circle Perspective -->
+  <ellipse cx="960" cy="960" rx="820" ry="210" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.14"/>
+  <ellipse cx="960" cy="960" rx="500" ry="125" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.15" stroke-dasharray="10 10"/>
+
+  <!-- Center Pitch Strip & Crease Lines -->
+  <polygon points="920,860 1000,860 1035,1080 885,1080" fill="#162844" fill-opacity="0.35" stroke="#38bdf8" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="905" y1="900" x2="1015" y2="900" stroke="#f8fafc" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- Left Floodlight Tower -->
+  <g opacity="0.72">
+    <line x1="330" y1="635" x2="345" y2="170" stroke="#1f3152" stroke-width="8"/>
+    <rect x="296" y="132" width="98" height="46" rx="5" fill="#13223d" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="315" cy="147" r="4.5" fill="#e0f2fe"/>
+    <circle cx="335" cy="147" r="4.5" fill="#e0f2fe"/>
+    <circle cx="355" cy="147" r="4.5" fill="#e0f2fe"/>
+    <circle cx="375" cy="147" r="4.5" fill="#e0f2fe"/>
+    <circle cx="315" cy="163" r="4.5" fill="#bae6fd"/>
+    <circle cx="335" cy="163" r="4.5" fill="#bae6fd"/>
+    <circle cx="355" cy="163" r="4.5" fill="#bae6fd"/>
+    <circle cx="375" cy="163" r="4.5" fill="#bae6fd"/>
+  </g>
+
+  <!-- Right Floodlight Tower -->
+  <g opacity="0.72">
+    <line x1="1590" y1="635" x2="1575" y2="170" stroke="#1f3152" stroke-width="8"/>
+    <rect x="1526" y="132" width="98" height="46" rx="5" fill="#13223d" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="1545" cy="147" r="4.5" fill="#e0f2fe"/>
+    <circle cx="1565" cy="147" r="4.5" fill="#e0f2fe"/>
+    <circle cx="1585" cy="147" r="4.5" fill="#e0f2fe"/>
+    <circle cx="1605" cy="147" r="4.5" fill="#e0f2fe"/>
+    <circle cx="1545" cy="163" r="4.5" fill="#bae6fd"/>
+    <circle cx="1565" cy="163" r="4.5" fill="#bae6fd"/>
+    <circle cx="1585" cy="163" r="4.5" fill="#bae6fd"/>
+    <circle cx="1605" cy="163" r="4.5" fill="#bae6fd"/>
+  </g>
+</svg>
