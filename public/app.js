@@ -392,6 +392,17 @@
     });
   });
 
+  ['btn-jump-1', 'btn-jump-2'].forEach((id) => {
+    $(id).addEventListener('click', (e) => {
+      ensureAudioCtx();
+      const amt = Number(e.currentTarget.dataset.amount);
+      if (!amt) return;
+      socket.emit('BID', { amount: amt }, (res) => {
+        if (res && !res.ok) showToast(res.error, 'error');
+      });
+    });
+  });
+
   $('btn-pause-auction').addEventListener('click', () => {
     socket.emit('PAUSE_AUCTION', {}, (res) => {
       if (res && !res.ok) showToast(res.error, 'error');
@@ -534,14 +545,30 @@
     return secs.toFixed(1);
   }
 
+  function launchConfetti(teamColor) {
+    const colors = [teamColor || '#f59e0b', '#22c55e', '#3b82f6', '#fbbf24', '#ffffff'];
+    for (let i = 0; i < 28; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = `${Math.random() * 100}vw`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDelay = `${(Math.random() * 0.35).toFixed(2)}s`;
+      piece.style.animationDuration = `${(1.3 + Math.random() * 0.8).toFixed(2)}s`;
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 2400);
+    }
+  }
+
   function updateTimerDisplay(state) {
     const timerCircle = $('timer-circle');
     const timerValEl = $('auction-timer-value');
     const timerUnitEl = $('auction-timer-unit');
     const timerCapEl = $('auction-timer-caption');
+    const timerBar = $('timer-progress-bar');
     const phase = state.auctionPhase || 'WAITING_FOR_FIRST_BID';
 
     timerCircle.classList.remove('urgent', 'live', 'finalization');
+    if (timerBar) timerBar.className = 'timer-bar-fill';
 
     if (state.status === 'PAUSED') {
       if (phase === 'BIDDING_ACTIVE') {
@@ -560,6 +587,10 @@
       timerValEl.textContent = formatTimerSeconds(state.timerRemainingMs);
       timerUnitEl.textContent = 's';
       timerCapEl.textContent = 'Waiting For First Bid';
+      if (timerBar) {
+        const pct = Math.max(0, Math.min(100, ((state.timerRemainingMs || 0) / 9000) * 100));
+        timerBar.style.width = `${pct}%`;
+      }
       if (state.timerRemainingMs <= 3000) {
         timerCircle.classList.add('urgent');
       }
@@ -568,11 +599,17 @@
       timerUnitEl.textContent = '';
       timerCapEl.textContent = 'Bidding Open';
       timerCircle.classList.add('live');
+      if (timerBar) timerBar.classList.add('live');
     } else if (phase === 'FINALIZATION') {
       timerValEl.textContent = formatTimerSeconds(state.timerRemainingMs);
       timerUnitEl.textContent = 's';
       timerCapEl.textContent = 'Final Call · Going...';
       timerCircle.classList.add('finalization');
+      if (timerBar) {
+        timerBar.classList.add('finalization');
+        const pct = Math.max(0, Math.min(100, ((state.timerRemainingMs || 0) / 10000) * 100));
+        timerBar.style.width = `${pct}%`;
+      }
       if (state.timerRemainingMs <= 3000) {
         timerCircle.classList.add('urgent');
       }
@@ -580,10 +617,12 @@
       timerValEl.textContent = 'SOLD';
       timerUnitEl.textContent = '';
       timerCapEl.textContent = 'Hammer Down';
+      if (timerBar) timerBar.style.width = '0%';
     } else if (phase === 'UNSOLD') {
       timerValEl.textContent = 'UNSOLD';
       timerUnitEl.textContent = '';
       timerCapEl.textContent = 'No First Bid';
+      if (timerBar) timerBar.style.width = '0%';
     }
   }
 
@@ -697,6 +736,16 @@
     $('highest-bidder-value').textContent = hasBid
       ? `${state.highestBidder.shortName} · ${state.highestBidder.ownerName}`
       : 'No bids yet';
+    const bidderLogoEl = $('highest-bidder-logo');
+    if (bidderLogoEl) {
+      const bidderTeam = hasBid && state.teamStates ? state.teamStates[state.highestBidder.teamId] : null;
+      if (bidderTeam && bidderTeam.logo) {
+        bidderLogoEl.src = bidderTeam.logo;
+        bidderLogoEl.classList.remove('hidden');
+      } else {
+        bidderLogoEl.classList.add('hidden');
+      }
+    }
 
     updateTimerDisplay(state);
 
@@ -724,6 +773,33 @@
       squadHasRoom;
 
     bidBtn.disabled = !canBid;
+
+    // Jump bid buttons
+    const jump1Amt = nextBid + (nextBid < 100 ? 30 : 50);
+    const jump2Amt = nextBid + (nextBid < 100 ? 60 : 100);
+    const j1 = $('btn-jump-1');
+    const j2 = $('btn-jump-2');
+    if (j1 && j2) {
+      j1.dataset.amount = jump1Amt;
+      j2.dataset.amount = jump2Amt;
+      j1.textContent = `Jump ${formatLakhs(jump1Amt)}`;
+      j2.textContent = `Jump ${formatLakhs(jump2Amt)}`;
+      j1.disabled = !canBid || !myTeam || myTeam.remainingPurse < jump1Amt;
+      j2.disabled = !canBid || !myTeam || myTeam.remainingPurse < jump2Amt;
+    }
+
+    // Broadcast Ticker
+    const tickerTextEl = $('broadcast-ticker-text');
+    if (tickerTextEl) {
+      const soldItems = (state.auctionHistory || []).filter((h) => h.status === 'SOLD');
+      if (soldItems.length === 0) {
+        tickerTextEl.textContent = `${state.stats.totalPlayers} players in pool · ${state.aiBiddingEnabled ? '1 Human + 9 AI Rivals' : `${state.humanPlayers.length} Human Managers Live`}`;
+      } else {
+        const latest = soldItems[0];
+        const topBuy = soldItems.reduce((best, cur) => (cur.finalPrice > best.finalPrice ? cur : best), soldItems[0]);
+        tickerTextEl.textContent = `LATEST: ${latest.player.name} → ${latest.shortName} (${formatLakhs(latest.finalPrice)})  |  TOP BUY: ${topBuy.player.name} → ${topBuy.shortName} (${formatLakhs(topBuy.finalPrice)})`;
+      }
+    }
 
     if (!socket.connected) {
       bidBtn.textContent = 'Reconnecting...';
@@ -937,6 +1013,12 @@
       }
       if (state.phase === 'BIDDING' && lastBidCount > prevBidCount && bidEntries.length > 0) {
         lastCountdownSec = null;
+        const consoleCard = $('bid-console-card');
+        if (consoleCard) {
+          consoleCard.classList.remove('bid-flash');
+          void consoleCard.offsetWidth;
+          consoleCard.classList.add('bid-flash');
+        }
         const myHuman = state.humanPlayers.find((h) => h.clientId === CLIENT_ID);
         const topBid = bidEntries[0];
         if (myHuman && topBid.teamId === myHuman.teamId) {
@@ -1003,8 +1085,13 @@
 
   socket.on('PLAYER_RESOLVED', (res) => {
     if (!res) return;
-    if (res.status === 'SOLD') playSound('sold');
-    else playSound('unsold');
+    if (res.status === 'SOLD') {
+      playSound('sold');
+      const team = currentRoomState && currentRoomState.teamStates ? currentRoomState.teamStates[res.teamId] : null;
+      launchConfetti(team ? team.color : '#f59e0b');
+    } else {
+      playSound('unsold');
+    }
   });
 
   socket.on('CHAT_MESSAGE', (msg) => {

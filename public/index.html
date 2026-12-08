@@ -189,16 +189,22 @@
           </section>
 
           <!-- Bid / Timer / Action Console -->
-          <section class="stage-section bid-console">
+          <section class="stage-section bid-console" id="bid-console-card">
             <div class="bid-metric">
               <span class="metric-label" id="current-bid-label">Current Bid</span>
               <span class="metric-value" id="current-bid-value">₹0 Cr</span>
-              <span class="metric-sub" id="highest-bidder-value">No bids yet</span>
+              <div class="highest-bidder-row">
+                <img id="highest-bidder-logo" class="highest-bidder-logo hidden" src="" alt="" />
+                <span class="metric-sub" id="highest-bidder-value">No bids yet</span>
+              </div>
             </div>
 
             <div class="timer-block">
               <div class="timer-readout" id="timer-circle">
                 <span id="auction-timer-value">9.0</span><span class="timer-unit" id="auction-timer-unit">s</span>
+              </div>
+              <div class="timer-bar-track">
+                <div class="timer-bar-fill" id="timer-progress-bar"></div>
               </div>
               <span class="timer-caption" id="auction-timer-caption">First Bid Window</span>
             </div>
@@ -207,11 +213,21 @@
               <button id="btn-place-bid" class="btn btn-bid">
                 Bid <span id="next-bid-amount">₹2 Cr</span>
               </button>
+              <div class="jump-bid-row" id="jump-bid-row">
+                <button type="button" class="btn btn-xs btn-jump" id="btn-jump-1" data-steps="2">+2 Steps</button>
+                <button type="button" class="btn btn-xs btn-jump" id="btn-jump-2" data-steps="4">+4 Steps</button>
+              </div>
               <div class="after-bid-note">
                 After bid: <strong id="after-bid-purse">₹120 Cr</strong>
               </div>
             </div>
           </section>
+
+          <!-- Broadcast Highlights Bar -->
+          <div class="broadcast-ticker" id="broadcast-ticker">
+            <span class="ticker-tag">IPL LIVE</span>
+            <span class="ticker-text" id="broadcast-ticker-text">Auction underway · Place your bids!</span>
+          </div>
 
           <!-- Live Bid Log -->
           <section class="stage-section bid-history-section">
